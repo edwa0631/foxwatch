@@ -5,13 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FoxWatch — crucigera.com</title>
   <meta name="description" content="FoxWatch: fox activity forecasts, public wildlife cameras, and open fox data." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦊</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path fill='%23d98a94' d='M8 8L16 20 24 16.5 32 20 40 8C41 24 34 36 24 42 14 36 7 24 8 8Z'/></svg>" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- ===== Minimalist line-icon sprite (defined once, referenced via <use>) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v16a2 2 0 0 1-2 2 2 2 0 0 1-2-2V6h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+      <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></symbol>
+      <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2M12.59 19.41A2 2 0 1 0 14 16H2M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    </defs>
+  </svg>
+
   <!-- ===== Header ===== -->
   <header class="site-header">
-    <h1 class="logo">🦊 FoxWatch</h1>
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8L16 20 24 16.5 32 20 40 8C41 24 34 36 24 42 14 36 7 24 8 8Z"/><circle class="eye" cx="18.5" cy="25" r="1.8"/><circle class="eye" cx="29.5" cy="25" r="1.8"/></svg>
+      <span class="logo-word">FoxWatch</span>
+    </div>
     <p class="tagline">Tracking foxes, cameras &amp; the night — from open, public data.</p>
   </header>
 
@@ -19,7 +40,10 @@
     <!-- ===== Live feature: Fox Activity Tonight ===== -->
     <section class="panel activity" aria-labelledby="activity-title">
       <div class="activity-head">
-        <h2 id="activity-title">🌙 Fox Activity Tonight</h2>
+        <h2 id="activity-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+          Fox Activity Tonight
+        </h2>
         <label class="location-picker">
           <span class="sr-only">Choose a location</span>
           <select id="location-select"></select>
@@ -40,27 +64,27 @@
           <div class="tile-label" id="moon-name">Moon</div>
         </div>
         <div class="tile">
-          <div class="tile-icon">🌡️</div>
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-temp"/></svg></div>
           <div class="tile-value" id="temp-value">—</div>
           <div class="tile-label">Temperature</div>
         </div>
         <div class="tile">
-          <div class="tile-icon">🌧️</div>
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></div>
           <div class="tile-value" id="rain-value">—</div>
           <div class="tile-label">Rain</div>
         </div>
         <div class="tile">
-          <div class="tile-icon">🌬️</div>
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></div>
           <div class="tile-value" id="wind-value">—</div>
           <div class="tile-label">Wind</div>
         </div>
         <div class="tile">
-          <div class="tile-icon">☁️</div>
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg></div>
           <div class="tile-value" id="cloud-value">—</div>
           <div class="tile-label">Cloud</div>
         </div>
         <div class="tile">
-          <div class="tile-icon">🕒</div>
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
           <div class="tile-value" id="localtime-value">—</div>
           <div class="tile-label">Local time</div>
         </div>
@@ -68,44 +92,44 @@
 
       <p class="disclaimer">
         The activity forecast is a playful heuristic built from moon, weather &amp;
-        time of day — a bit of fun, not real science. 🦊
+        time of day — a bit of fun, not real science.
       </p>
     </section>
 
     <!-- ===== Roadmap / placeholder sections ===== -->
     <section class="grid">
       <article class="panel soon">
-        <h3>📍 Live Fox Cameras</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Live Fox Cameras</h3>
         <p>A directory of genuinely-public wildlife &amp; fox cameras — park cams, research feeds, YouTube live streams.</p>
         <span class="badge">Coming soon</span>
       </article>
 
       <article class="panel soon">
-        <h3>🗺️ Fox Sighting Map</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Fox Sighting Map</h3>
         <p>Public sightings with date, time, photos and a heatmap of where foxes turn up.</p>
         <span class="badge">Coming soon</span>
       </article>
 
       <article class="panel soon">
-        <h3>📰 Latest Fox News</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg> Latest Fox News</h3>
         <p>Research, conservation updates and population changes, pulled from open sources.</p>
         <span class="badge">Coming soon</span>
       </article>
 
       <article class="panel soon">
-        <h3>📚 Fox Database</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Fox Database</h3>
         <p>Species, behaviour, tracks, calls and dens — a growing reference.</p>
         <span class="badge">Coming soon</span>
       </article>
 
       <article class="panel soon">
-        <h3>🔍 Camera Directory</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Camera Directory</h3>
         <p>A searchable index of the public cameras above, by region and habitat.</p>
         <span class="badge">Coming soon</span>
       </article>
 
       <article class="panel soon">
-        <h3>🤖 AI Detection</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg> AI Detection</h3>
         <p>The long-term dream: spot foxes in camera frames and chart when they're most active.</p>
         <span class="badge">Someday</span>
       </article>
