@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoxWatch — crucigera.com</title>
+  <meta name="description" content="FoxWatch: fox activity forecasts, public wildlife cameras, and open fox data." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦊</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <h1 class="logo">🦊 FoxWatch</h1>
+    <p class="tagline">Tracking foxes, cameras &amp; the night — from open, public data.</p>
+  </header>
+
+  <main>
+    <!-- ===== Live feature: Fox Activity Tonight ===== -->
+    <section class="panel activity" aria-labelledby="activity-title">
+      <div class="activity-head">
+        <h2 id="activity-title">🌙 Fox Activity Tonight</h2>
+        <label class="location-picker">
+          <span class="sr-only">Choose a location</span>
+          <select id="location-select"></select>
+        </label>
+      </div>
+
+      <!-- Big verdict -->
+      <div class="verdict" id="verdict">
+        <div class="verdict-score" id="verdict-level">Loading…</div>
+        <div class="verdict-reason" id="verdict-reason">Reading the night sky…</div>
+      </div>
+
+      <!-- Data tiles -->
+      <div class="tiles">
+        <div class="tile">
+          <div class="tile-icon" id="moon-emoji">🌙</div>
+          <div class="tile-value" id="moon-illum">—</div>
+          <div class="tile-label" id="moon-name">Moon</div>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">🌡️</div>
+          <div class="tile-value" id="temp-value">—</div>
+          <div class="tile-label">Temperature</div>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">🌧️</div>
+          <div class="tile-value" id="rain-value">—</div>
+          <div class="tile-label">Rain</div>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">🌬️</div>
+          <div class="tile-value" id="wind-value">—</div>
+          <div class="tile-label">Wind</div>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">☁️</div>
+          <div class="tile-value" id="cloud-value">—</div>
+          <div class="tile-label">Cloud</div>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">🕒</div>
+          <div class="tile-value" id="localtime-value">—</div>
+          <div class="tile-label">Local time</div>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        The activity forecast is a playful heuristic built from moon, weather &amp;
+        time of day — a bit of fun, not real science. 🦊
+      </p>
+    </section>
+
+    <!-- ===== Roadmap / placeholder sections ===== -->
+    <section class="grid">
+      <article class="panel soon">
+        <h3>📍 Live Fox Cameras</h3>
+        <p>A directory of genuinely-public wildlife &amp; fox cameras — park cams, research feeds, YouTube live streams.</p>
+        <span class="badge">Coming soon</span>
+      </article>
+
+      <article class="panel soon">
+        <h3>🗺️ Fox Sighting Map</h3>
+        <p>Public sightings with date, time, photos and a heatmap of where foxes turn up.</p>
+        <span class="badge">Coming soon</span>
+      </article>
+
+      <article class="panel soon">
+        <h3>📰 Latest Fox News</h3>
+        <p>Research, conservation updates and population changes, pulled from open sources.</p>
+        <span class="badge">Coming soon</span>
+      </article>
+
+      <article class="panel soon">
+        <h3>📚 Fox Database</h3>
+        <p>Species, behaviour, tracks, calls and dens — a growing reference.</p>
+        <span class="badge">Coming soon</span>
+      </article>
+
+      <article class="panel soon">
+        <h3>🔍 Camera Directory</h3>
+        <p>A searchable index of the public cameras above, by region and habitat.</p>
+        <span class="badge">Coming soon</span>
+      </article>
+
+      <article class="panel soon">
+        <h3>🤖 AI Detection</h3>
+        <p>The long-term dream: spot foxes in camera frames and chart when they're most active.</p>
+        <span class="badge">Someday</span>
+      </article>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p>
+      <strong>FoxWatch</strong> only links to cameras and data that are
+      <em>intentionally public</em>. It does not discover or expose anything
+      that wasn't meant to be seen.
+    </p>
+    <p class="credit">crucigera.com · weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
