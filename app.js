@@ -160,4 +160,52 @@ function init() {
   update(LOCATIONS[0]);
 }
 
+/* ---- 6. Tabbed nav: highlight the section you're looking at ------------ */
+function initTabs() {
+  const tabs = [...document.querySelectorAll(".tab")];
+  const sections = tabs
+    .map((t) => document.querySelector(t.getAttribute("href")))
+    .filter(Boolean);
+
+  function setActive(id) {
+    tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
+  }
+
+  // Update on click straight away…
+  tabs.forEach((t) =>
+    t.addEventListener("click", () => setActive(t.getAttribute("href").slice(1)))
+  );
+
+  // …and as you scroll past each section.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  sections.forEach((s) => observer.observe(s));
+}
+
+/* ---- 7. Click-to-load YouTube players for the camera embeds ----------- */
+function initCamPlayers() {
+  document.querySelectorAll(".cam-player").forEach((player) => {
+    const btn = player.querySelector(".cam-play");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const id = player.dataset.embed;
+      const iframe = document.createElement("iframe");
+      // youtube-nocookie = privacy-friendly; autoplay once the user has clicked.
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = "Live fox camera";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      player.innerHTML = "";
+      player.appendChild(iframe);
+    });
+  });
+}
+
 init();
+initTabs();
+initCamPlayers();

@@ -9,14 +9,13 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ===== Minimalist line-icon sprite (defined once, referenced via <use>) ===== -->
+  <!-- ===== Line-icon sprite (defined once, referenced via <use>) ===== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v16a2 2 0 0 1-2 2 2 2 0 0 1-2-2V6h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></symbol>
       <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
-      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
       <symbol id="i-chip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
       <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
       <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></symbol>
@@ -27,124 +26,189 @@
     </defs>
   </svg>
 
-  <!-- ===== Header ===== -->
-  <header class="site-header">
-    <div class="logo">
-      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8L16 20 24 16.5 32 20 40 8C41 24 34 36 24 42 14 36 7 24 8 8Z"/><circle class="eye" cx="18.5" cy="25" r="1.8"/><circle class="eye" cx="29.5" cy="25" r="1.8"/></svg>
-      <span class="logo-word">FoxWatch</span>
-    </div>
-    <p class="tagline">Tracking foxes, cameras &amp; the night — from open, public data.</p>
-  </header>
+  <div class="page" id="top">
+    <!-- ===== Header ===== -->
+    <header class="site-header">
+      <div class="brand">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8L16 20 24 16.5 32 20 40 8C41 24 34 36 24 42 14 36 7 24 8 8Z"/><circle class="eye" cx="18.5" cy="25" r="1.8"/><circle class="eye" cx="29.5" cy="25" r="1.8"/></svg>
+        <span class="logo-word">FoxWatch</span>
+      </div>
+      <p class="tagline">Tracking foxes, cameras &amp; the night — from open, public data.</p>
+    </header>
 
-  <main>
-    <!-- ===== Live feature: Fox Activity Tonight ===== -->
-    <section class="panel activity" aria-labelledby="activity-title">
-      <div class="activity-head">
-        <h2 id="activity-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
-          Fox Activity Tonight
+    <!-- ===== Tabbed nav ===== -->
+    <nav class="tabs" aria-label="Sections">
+      <a href="#top" class="tab active">Home</a>
+      <a href="#activity" class="tab">Activity</a>
+      <a href="#cameras" class="tab">Cameras</a>
+      <a href="#roadmap" class="tab">Roadmap</a>
+    </nav>
+
+    <main>
+      <!-- ===== Live feature: Fox Activity Tonight ===== -->
+      <section id="activity" class="panel activity" aria-labelledby="activity-title">
+        <div class="activity-head">
+          <h2 id="activity-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+            Fox Activity Tonight
+          </h2>
+          <label class="location-picker">
+            <span class="sr-only">Choose a location</span>
+            <select id="location-select"></select>
+          </label>
+        </div>
+
+        <div class="verdict" id="verdict">
+          <div class="verdict-score" id="verdict-level">Loading…</div>
+          <div class="verdict-reason" id="verdict-reason">Reading the night sky…</div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile">
+            <div class="tile-icon" id="moon-emoji">🌙</div>
+            <div class="tile-value" id="moon-illum">—</div>
+            <div class="tile-label" id="moon-name">Moon</div>
+          </div>
+          <div class="tile">
+            <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-temp"/></svg></div>
+            <div class="tile-value" id="temp-value">—</div>
+            <div class="tile-label">Temperature</div>
+          </div>
+          <div class="tile">
+            <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></div>
+            <div class="tile-value" id="rain-value">—</div>
+            <div class="tile-label">Rain</div>
+          </div>
+          <div class="tile">
+            <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></div>
+            <div class="tile-value" id="wind-value">—</div>
+            <div class="tile-label">Wind</div>
+          </div>
+          <div class="tile">
+            <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg></div>
+            <div class="tile-value" id="cloud-value">—</div>
+            <div class="tile-label">Cloud</div>
+          </div>
+          <div class="tile">
+            <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+            <div class="tile-value" id="localtime-value">—</div>
+            <div class="tile-label">Local time</div>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          The activity forecast is a playful heuristic built from moon, weather &amp;
+          time of day — a bit of fun, not real science.
+        </p>
+      </section>
+
+      <!-- ===== Live Fox Cameras directory ===== -->
+      <section id="cameras" class="panel cameras" aria-labelledby="cameras-title">
+        <h2 id="cameras-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          Live Fox Cameras
         </h2>
-        <label class="location-picker">
-          <span class="sr-only">Choose a location</span>
-          <select id="location-select"></select>
-        </label>
-      </div>
+        <p class="section-intro">
+          Genuinely public wildlife live streams that regularly feature foxes, playing
+          right here. Fox den cams are busiest in the spring–summer denning season and
+          may show an empty den (or switch to other wildlife) at other times. Curated
+          &amp; last checked <strong>August 2026</strong> — if a feed's off-season or a
+          link dies, let us know.
+        </p>
 
-      <!-- Big verdict -->
-      <div class="verdict" id="verdict">
-        <div class="verdict-score" id="verdict-level">Loading…</div>
-        <div class="verdict-reason" id="verdict-reason">Reading the night sky…</div>
-      </div>
+        <div class="cam-feature-grid">
+          <article class="cam-feature">
+            <div class="cam-player" data-embed="UCBu7q8vSlw">
+              <button class="cam-play" type="button">
+                <span class="play-tri">▶</span>
+                <span class="play-label">Load live stream</span>
+              </button>
+            </div>
+            <div class="cam-info">
+              <div class="cam-top">
+                <h3>Squam Lakes Fox Den</h3>
+                <span class="tag">Red fox den</span>
+              </div>
+              <p class="cam-meta"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> New Hampshire, USA · Explore.org</p>
+              <p class="cam-desc">A red fox mother and her kits at a den on the Squam Lakes Natural Science Center campus. Runs 24/7 with night vision — the kits are liveliest between 3:30&nbsp;am and dawn.</p>
+              <a class="cam-ext" href="https://www.youtube.com/watch?v=UCBu7q8vSlw" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </article>
 
-      <!-- Data tiles -->
-      <div class="tiles">
-        <div class="tile">
-          <div class="tile-icon" id="moon-emoji">🌙</div>
-          <div class="tile-value" id="moon-illum">—</div>
-          <div class="tile-label" id="moon-name">Moon</div>
+          <article class="cam-feature">
+            <div class="cam-player" data-embed="6WGMCxx_Pyw">
+              <button class="cam-play" type="button">
+                <span class="play-tri">▶</span>
+                <span class="play-label">Load live stream</span>
+              </button>
+            </div>
+            <div class="cam-info">
+              <div class="cam-top">
+                <h3>PixCams Fox Den</h3>
+                <span class="tag">Red fox den</span>
+              </div>
+              <p class="cam-meta"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> SW Pennsylvania, USA · PixCams</p>
+              <p class="cam-desc">A wild red fox family — six kits this season — at a field-edge den on a Pennsylvania farm. A rare front-row seat to a vixen raising her young.</p>
+              <a class="cam-ext" href="https://www.youtube.com/watch?v=6WGMCxx_Pyw" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </article>
         </div>
-        <div class="tile">
-          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-temp"/></svg></div>
-          <div class="tile-value" id="temp-value">—</div>
-          <div class="tile-label">Temperature</div>
-        </div>
-        <div class="tile">
-          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></div>
-          <div class="tile-value" id="rain-value">—</div>
-          <div class="tile-label">Rain</div>
-        </div>
-        <div class="tile">
-          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></div>
-          <div class="tile-value" id="wind-value">—</div>
-          <div class="tile-label">Wind</div>
-        </div>
-        <div class="tile">
-          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg></div>
-          <div class="tile-value" id="cloud-value">—</div>
-          <div class="tile-label">Cloud</div>
-        </div>
-        <div class="tile">
-          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
-          <div class="tile-value" id="localtime-value">—</div>
-          <div class="tile-label">Local time</div>
-        </div>
-      </div>
 
-      <p class="disclaimer">
-        The activity forecast is a playful heuristic built from moon, weather &amp;
-        time of day — a bit of fun, not real science.
+        <h3 class="subhead">More public cams &amp; networks</h3>
+        <ul class="cam-links">
+          <li><a href="https://www.mangolinkcam.com/webcams/mammals/foxes-in-denmark.html" target="_blank" rel="noopener">Foxes &amp; Forest Wildlife — Denmark</a> — a European forest feed with foxes, badgers, pine martens and deer, best after dark.</li>
+          <li><a href="https://pg-wildlife-webcam.click2stream.com/" target="_blank" rel="noopener">Fox Kits Cam — Penitentiary Glen, Ohio</a> — rehab-centre fox kits monitored 24/7.</li>
+          <li><a href="https://explore.org/livecams" target="_blank" rel="noopener">Explore.org — Live Cams</a> — the world's largest philanthropic nature-cam network.</li>
+          <li><a href="https://pixcams.com/live-cams-index/" target="_blank" rel="noopener">PixCams — Live Cam Index</a> — more wildlife dens and feeders in Pennsylvania.</li>
+          <li><a href="https://www.mangolinkcam.com/webcams/mammals/foxes.html" target="_blank" rel="noopener">MangoLink — Foxes, Jackals &amp; Dingos</a> — an aggregated index of canid cams worldwide.</li>
+        </ul>
+
+        <p class="ethics-note">
+          The embedded players are public YouTube live streams whose operators allow
+          embedding; the sources above use their own players, so we link out to them.
+          FoxWatch only shows <em>intentionally public</em> feeds — it never rehosts a
+          stream or exposes anything private.
+        </p>
+      </section>
+
+      <!-- ===== Roadmap / placeholder sections ===== -->
+      <section id="roadmap" class="grid">
+        <article class="panel soon">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Fox Sighting Map</h3>
+          <p>Public sightings with date, time, photos and a heatmap of where foxes turn up.</p>
+          <span class="badge">Coming soon</span>
+        </article>
+
+        <article class="panel soon">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg> Latest Fox News</h3>
+          <p>Research, conservation updates and population changes, pulled from open sources.</p>
+          <span class="badge">Coming soon</span>
+        </article>
+
+        <article class="panel soon">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Fox Database</h3>
+          <p>Species, behaviour, tracks, calls and dens — a growing reference.</p>
+          <span class="badge">Coming soon</span>
+        </article>
+
+        <article class="panel soon">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg> AI Detection</h3>
+          <p>The long-term dream: spot foxes in camera frames and chart when they're most active.</p>
+          <span class="badge">Someday</span>
+        </article>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+      <p>
+        <strong>FoxWatch</strong> only links to cameras and data that are
+        <em>intentionally public</em>. It does not discover or expose anything
+        that wasn't meant to be seen.
       </p>
-    </section>
-
-    <!-- ===== Roadmap / placeholder sections ===== -->
-    <section class="grid">
-      <article class="panel soon">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Live Fox Cameras</h3>
-        <p>A directory of genuinely-public wildlife &amp; fox cameras — park cams, research feeds, YouTube live streams.</p>
-        <span class="badge">Coming soon</span>
-      </article>
-
-      <article class="panel soon">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Fox Sighting Map</h3>
-        <p>Public sightings with date, time, photos and a heatmap of where foxes turn up.</p>
-        <span class="badge">Coming soon</span>
-      </article>
-
-      <article class="panel soon">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg> Latest Fox News</h3>
-        <p>Research, conservation updates and population changes, pulled from open sources.</p>
-        <span class="badge">Coming soon</span>
-      </article>
-
-      <article class="panel soon">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Fox Database</h3>
-        <p>Species, behaviour, tracks, calls and dens — a growing reference.</p>
-        <span class="badge">Coming soon</span>
-      </article>
-
-      <article class="panel soon">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Camera Directory</h3>
-        <p>A searchable index of the public cameras above, by region and habitat.</p>
-        <span class="badge">Coming soon</span>
-      </article>
-
-      <article class="panel soon">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg> AI Detection</h3>
-        <p>The long-term dream: spot foxes in camera frames and chart when they're most active.</p>
-        <span class="badge">Someday</span>
-      </article>
-    </section>
-  </main>
-
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <p>
-      <strong>FoxWatch</strong> only links to cameras and data that are
-      <em>intentionally public</em>. It does not discover or expose anything
-      that wasn't meant to be seen.
-    </p>
-    <p class="credit">crucigera.com · weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
-  </footer>
+      <p class="credit">crucigera.com · est. 2026 · weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
+    </footer>
+  </div>
 
   <script src="app.js"></script>
 </body>

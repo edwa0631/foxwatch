@@ -27,6 +27,18 @@ python3 -m http.server 8000
 
 …then open <http://localhost:8000>.
 
+## Adding a fox camera
+The **Live Fox Cameras** section plays public YouTube live streams inline. To add
+one, copy an existing `<article class="cam-feature">` block in `index.html` and change:
+
+- `data-embed="VIDEO_ID"` — the YouTube video ID (the part after `watch?v=`).
+- the title, `Open on YouTube ↗` link, location and description.
+
+Only feeds whose operator allows embedding will play; proprietary players
+(EarthCam, Angelcam, etc.) can't be embedded, so list those under **More public
+cams** as plain links instead. Fox den cams are seasonal — a `VIDEO_ID` may need
+updating each year when the stream restarts.
+
 ## How it got online (one-time setup, for reference)
 1. Code lives in this GitHub repo.
 2. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**.
@@ -39,7 +51,7 @@ python3 -m http.server 8000
 Styled "coming soon" sections are placeholders for the bigger vision, each a
 future mini-project:
 
-- Live fox cameras (public feeds only)
+- ✅ Live fox cameras (public feeds, embedded inline)
 - Fox sighting map + heatmap
 - Fox news feed
 - Fox species/behaviour database
